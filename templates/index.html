@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentry | Advanced Facial Recognition</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">SENTRY <span class="highlight">AI</span></div>
+            <div class="status-indicator">
+                <div class="dot"></div>
+                <span>System Active</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <img src="{{ url_for('video_feed') }}" alt="Live Feed" class="live-feed">
+                    <div class="overlay-scan"></div>
+                    <div class="corner t-l"></div>
+                    <div class="corner t-r"></div>
+                    <div class="corner b-l"></div>
+                    <div class="corner b-r"></div>
+                </div>
+            </div>
+
+            <div class="controls-container">
+                <h2>Identity Registration</h2>
+                <div class="input-group">
+                    <input type="text" id="faceName" placeholder="Enter Full Name" autocomplete="off">
+                    <button id="registerBtn">
+                        <span class="btn-text">Register Face</span>
+                        <div class="btn-loader"></div>
+                    </button>
+                </div>
+                <div id="messageArea" class="message-area"></div>
+            </div>
+        </main>
+        
+        <footer>
+            <p>Powered by Python & OpenCV</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
